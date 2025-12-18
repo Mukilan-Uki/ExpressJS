@@ -10,9 +10,9 @@ app.use((req, res, next)=>{
 
 app.use((req, res, next)=>{
     console.log("This is second middleware")
-    res.send("Hi Guys")
+    res.send('<form action="/added-student", method="POST"> <input type="text" name="studentName"> <input type="submit" value="submit"> </form>')
 })
 
 //Let's create http server
 const server = http.createServer(app);
-server.listen(3000);
+server.listen(3001);
