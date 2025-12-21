@@ -1,18 +1,20 @@
-const http = require('http')
-//fetch the express module
+const http = require('http');
 const express = require('express');
+const bodyParser = require('body-parser');
+const studentRoute = require('./routes/studentRoute');
 const app = express();
 
-app.use((req, res, next)=>{
-    console.log("This is first middleware")
-    next()
+app.use(bodyParser.urlencoded());
+
+app.use(studentRoute);
+
+app.use((req,res)=>{
+    console.log("404 Error!")
+    res.send('<h1>404 Page not found<h1>')
 })
 
-app.use((req, res, next)=>{
-    console.log("This is second middleware")
-    res.send('<form action="/added-student", method="POST"> <input type="text" name="studentName"> <input type="submit" value="submit"> </form>')
-})
-
-//Let's create http server
+// create server
 const server = http.createServer(app);
-server.listen(3001);
+server.listen(3001, () => {
+    console.log("Server running on port 3001");
+});
